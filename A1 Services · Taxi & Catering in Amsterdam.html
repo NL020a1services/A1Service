@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A1 Services · Taxi &amp; Catering in Amsterdam</title>
+<meta name="claude:search" content="Bilingual (English and Dutch) portfolio website for A1 Services, a freelance company offering taxi rides and catering around Amsterdam. Has a hero, an About section, a gallery grid of illustrated scenes, a contact form and a CSS-only EN/NL language switch. Minimal, natural look in soft greens and sand tones.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="A1 Services: reliable taxi rides and fresh catering in and around Amsterdam.">
+<style>
+:root{
+  --bg:#f6f3ec; --surface:#ffffff; --ink:#1f2a24; --muted:#5b6b61;
+  --accent:#3f6b4f; --accent-ink:#ffffff; --sand:#ebe4d3; --line:#ddd6c5;
+  --g1:#a9c4a5; --g3:#d9c9a3; --header-bg:rgba(246,243,236,.92);
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#131a15; --surface:#1b241e; --ink:#eef0e8; --muted:#a4b1a7;
+    --accent:#8fbf9f; --accent-ink:#10170f; --sand:#202a23; --line:#2e3a32;
+    --g1:#4d6b52; --g3:#6b6246; --header-bg:rgba(19,26,21,.92);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#131a15; --surface:#1b241e; --ink:#eef0e8; --muted:#a4b1a7;
+  --accent:#8fbf9f; --accent-ink:#10170f; --sand:#202a23; --line:#2e3a32;
+  --g1:#4d6b52; --g3:#6b6246; --header-bg:rgba(19,26,21,.92);
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 96px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.65;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--header-bg);z-index:10}
+a{color:inherit}
+.wrap{width:min(1100px,100% - 2.5rem);margin-inline:auto}
+
+/* CSS-only language switch */
+.sr{position:absolute;opacity:0;pointer-events:none}
+.nl{display:none}
+#l-nl:checked ~ * .en{display:none}
+#l-nl:checked ~ * .nl{display:inline}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;font-size:.8rem;font-weight:700}
+.lang label{padding:.35rem .8rem;cursor:pointer;color:var(--muted)}
+#l-en:checked ~ header label[for="l-en"],#l-nl:checked ~ header label[for="l-nl"]{background:var(--accent);color:var(--accent-ink)}
+#l-en:focus-visible ~ header label[for="l-en"],#l-nl:focus-visible ~ header label[for="l-nl"]{outline:2px solid var(--accent);outline-offset:2px}
+
+/* Header */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--header-bg);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1rem;padding:.8rem 0}
+.logo{font-family:var(--serif);font-size:1.3rem;font-weight:700;text-decoration:none}
+.logo span{color:var(--accent)}
+nav{display:flex;gap:1.4rem;font-size:.95rem;margin-left:auto}
+nav a{text-decoration:none;color:var(--muted)}
+nav a:hover{color:var(--ink)}
+
+.btn{display:inline-block;padding:.85rem 1.6rem;border-radius:999px;background:var(--accent);color:var(--accent-ink);text-decoration:none;border:2px solid var(--accent);cursor:pointer;font:inherit;font-weight:600;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;padding:clamp(4rem,11vw,8rem) 0 clamp(3.5rem,9vw,6.5rem)}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;opacity:.55}
+.hero::before{width:min(520px,80vw);aspect-ratio:1;right:-12%;top:-18%;background:radial-gradient(circle at 30% 30%,var(--g1),transparent 70%)}
+.hero::after{width:min(380px,60vw);aspect-ratio:1;left:-10%;bottom:-25%;background:radial-gradient(circle at 60% 40%,var(--g3),transparent 70%)}
+.hero .wrap{position:relative;z-index:1}
+.eyebrow{display:inline-block;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:1.2rem}
+h1{font-family:var(--serif);font-size:clamp(2.6rem,8vw,5.4rem);line-height:1.05;margin:0 0 1.4rem;max-width:14ch;letter-spacing:-.02em}
+h1 em{font-style:italic;color:var(--accent)}
+.tagline{font-size:clamp(1.05rem,2.4vw,1.3rem);color:var(--muted);max-width:44ch;margin:0 0 2rem}
+.cta{display:flex;flex-wrap:wrap;gap:.8rem}
+
+section{padding:clamp(3.5rem,8vw,6rem) 0}
+h2{font-family:var(--serif);font-size:clamp(1.9rem,4.5vw,2.8rem);line-height:1.15;margin:0 0 1rem}
+.lead{color:var(--muted);max-width:56ch}
+
+/* About */
+.about{background:var(--sand)}
+.about-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(2rem,6vw,4.5rem);align-items:center}
+.about p{margin:0 0 1rem}
+.cards{display:grid;gap:1rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:1.4rem 1.5rem}
+.card h3{margin:0 0 .3rem;font-family:var(--serif);font-size:1.2rem}
+.card p{margin:0;color:var(--muted);font-size:.95rem}
+.ico{font-size:1.5rem;display:block;margin-bottom:.4rem}
+
+/* Gallery */
+.gallery-head{margin-bottom:2rem}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:210px;gap:1rem}
+.tile{position:relative;border-radius:18px;overflow:hidden;display:flex;align-items:flex-end;padding:1rem;color:#fff;isolation:isolate}
+.tile svg{position:absolute;inset:0;width:100%;height:100%;z-index:-2;transition:transform .5s}
+.tile:hover svg{transform:scale(1.06)}
+.tile::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(0,0,0,.55),transparent 55%)}
+.tile.wide{grid-column:span 2}
+.tile.tall{grid-row:span 2}
+.tile b{display:block;font-family:var(--serif);font-size:1.1rem}
+.tile small{opacity:.9;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase}
+
+/* Contact */
+.contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(2rem,6vw,4.5rem);align-items:start}
+.details{list-style:none;padding:0;margin:1.5rem 0 0;display:grid;gap:.6rem;color:var(--muted)}
+.details strong{color:var(--ink)}
+form{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:clamp(1.3rem,4vw,2rem);display:grid;gap:1rem}
+label{display:grid;gap:.35rem;font-size:.9rem;font-weight:600}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:.8rem .9rem;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+textarea{min-height:120px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+
+footer{border-top:1px solid var(--line);padding:2rem 0;color:var(--muted);font-size:.9rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem}
+
+@media (max-width:860px){
+  .about-grid,.contact-grid{grid-template-columns:1fr}
+  .grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:180px}
+}
+@media (max-width:560px){
+  nav{order:3;width:100%;justify-content:space-between;gap:.5rem;font-size:.9rem}
+  .row{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr;grid-auto-rows:190px}
+  .tile.wide{grid-column:auto}
+  .tile.tall{grid-row:auto}
+  .cta .btn{flex:1;text-align:center}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.tile svg{transition:none}}
+</style>
+</head>
+<body>
+
+<input class="sr" type="radio" name="lang" id="l-en" checked aria-label="English">
+<input class="sr" type="radio" name="lang" id="l-nl" aria-label="Nederlands">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="taxi" viewBox="0 0 120 56"><rect x="4" y="22" width="112" height="22" rx="8" fill="#f2b632"/><path d="M26 22l10-16h44l14 16z" fill="#f2b632"/><path d="M33 20l7-11h18v11zM62 20V9h17l9 11z" fill="#cfe3ea"/><rect x="48" y="0" width="24" height="7" rx="2" fill="#1f2a24"/><circle cx="30" cy="44" r="9" fill="#1f2a24"/><circle cx="90" cy="44" r="9" fill="#1f2a24"/><circle cx="30" cy="44" r="4" fill="#ccc"/><circle cx="90" cy="44" r="4" fill="#ccc"/></symbol>
+</defs></svg>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top">A1 <span>Services</span></a>
+    <nav>
+      <a href="#about"><span class="en">About</span><span class="nl" lang="nl">Over mij</span></a>
+      <a href="#gallery"><span class="en">Gallery</span><span class="nl" lang="nl">Galerij</span></a>
+      <a href="#contact"><span class="en">Contact</span><span class="nl" lang="nl">Contact</span></a>
+    </nav>
+    <div class="lang"><label for="l-en">EN</label><label for="l-nl">NL</label></div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <span class="eyebrow">Amsterdam · Taxi &amp; Catering</span>
+      <h1><span class="en">Good rides. <em>Good food.</em> Done right.</span><span class="nl" lang="nl">Goede ritten. <em>Goed eten.</em> Goed geregeld.</span></h1>
+      <p class="tagline"><span class="en">Dependable taxi service and fresh, friendly catering for every journey and gathering around Amsterdam.</span><span class="nl" lang="nl">Betrouwbare taxiservice en verse, gastvrije catering voor elke rit en elk samenzijn in en rond Amsterdam.</span></p>
+      <div class="cta">
+        <a class="btn" href="#contact"><span class="en">Book a ride or event</span><span class="nl" lang="nl">Boek een rit of evenement</span></a>
+        <a class="btn ghost" href="#gallery"><span class="en">See our work</span><span class="nl" lang="nl">Bekijk ons werk</span></a>
+      </div>
+    </div>
+  </div>
+
+  <section class="about" id="about">
+    <div class="wrap about-grid">
+      <div>
+        <span class="eyebrow"><span class="en">About me</span><span class="nl" lang="nl">Over mij</span></span>
+        <h2><span class="en">One local service, two ways to help.</span><span class="nl" lang="nl">Eén lokale dienst, twee manieren om te helpen.</span></h2>
+        <p><span class="en">I’m an independent professional based in Amsterdam, and A1 Services is built on a simple idea: be on time, be honest and treat every customer like a neighbour.</span><span class="nl" lang="nl">Ik ben een zelfstandig professional uit Amsterdam en A1 Services is gebouwd op een eenvoudig idee: op tijd zijn, eerlijk zijn en elke klant behandelen als een buur.</span></p>
+        <p><span class="en">Whether you need a comfortable ride across the city, a smooth airport transfer or tasty catering for a family gathering or office lunch, you deal directly with me. No call centres, no surprises.</span><span class="nl" lang="nl">Of u nu een comfortabele rit door de stad nodig heeft, een soepele transfer naar het vliegveld of lekkere catering voor een familiebijeenkomst of lunch op kantoor: u heeft rechtstreeks contact met mij. Geen callcenters, geen verrassingen.</span></p>
+        <p><span class="en">I know the canals, the shortcuts and the best local ingredients, and I’m always happy to tailor things to what you need.</span><span class="nl" lang="nl">Ik ken de grachten, de sluipwegen en de beste lokale ingrediënten, en pas graag alles aan op wat u nodig heeft.</span></p>
+      </div>
+      <div class="cards">
+        <div class="card"><span class="ico">🚕</span><h3><span class="en">Taxi service</span><span class="nl" lang="nl">Taxiservice</span></h3><p><span class="en">City rides, airport and station transfers, and pre-booked trips at any hour.</span><span class="nl" lang="nl">Ritten door de stad, transfers naar vliegveld en station en vooraf geboekte ritten op elk uur.</span></p></div>
+        <div class="card"><span class="ico">🥗</span><h3>Catering</h3><p><span class="en">Fresh, flexible menus for private parties, meetings and events of any size.</span><span class="nl" lang="nl">Verse, flexibele menu’s voor privéfeesten, vergaderingen en evenementen van elke grootte.</span></p></div>
+        <div class="card"><span class="ico">📍</span><h3><span class="en">Local to Amsterdam</span><span class="nl" lang="nl">Lokaal in Amsterdam</span></h3><p><span class="en">Serving Amsterdam and the surrounding area, with clear and fair pricing.</span><span class="nl" lang="nl">Actief in Amsterdam en omgeving, met duidelijke en eerlijke prijzen.</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="wrap">
+      <div class="gallery-head">
+        <span class="eyebrow"><span class="en">Gallery</span><span class="nl" lang="nl">Galerij</span></span>
+        <h2><span class="en">A glimpse of the work.</span><span class="nl" lang="nl">Een kijkje in ons werk.</span></h2>
+        <p class="lead"><span class="en">Illustrated scenes for now. Swap in your own photos any time.</span><span class="nl" lang="nl">Voorlopig illustraties. Vervang ze wanneer u wilt door eigen foto’s.</span></p>
+      </div>
+      <div class="grid">
+
+        <div class="tile wide"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#bcd8d8"/><path d="M20 212V80l35-25 35 25v132zM95 212V110l30-20 30 20v102zM160 212V70l35-28 35 28v142z" fill="#b5654a"/><path d="M95 212V110l30-20 30 20v102z" fill="#d7b27c"/><path d="M160 212V70l35-28 35 28v142z" fill="#8c6a5a"/><g fill="#f6efd8"><rect x="38" y="110" width="14" height="22"/><rect x="38" y="150" width="14" height="22"/><rect x="118" y="130" width="14" height="22"/><rect x="180" y="95" width="14" height="22"/><rect x="180" y="140" width="14" height="22"/></g><rect y="212" width="400" height="14" fill="#6b6b66"/><rect y="226" width="400" height="74" fill="#5f8f93"/><use href="#taxi" x="250" y="168" width="130" height="61"/></svg><div><b><span class="en">Canal-side pickup</span><span class="nl" lang="nl">Ophalen aan de gracht</span></b><small>Taxi</small></div></div>
+
+        <div class="tile tall"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#a9cfe8"/><circle cx="70" cy="60" r="26" fill="#fbeab0"/><ellipse cx="210" cy="105" rx="90" ry="14" fill="#fff"/><path d="M190 105l-40-50h22l50 50zM190 110l-40 45h22l50-45zM290 100l20-28h14l-12 30z" fill="#e3e9ec"/><rect y="230" width="400" height="70" fill="#7a8a80"/><path d="M0 266h400" stroke="#fff" stroke-width="4" stroke-dasharray="30 20"/><use href="#taxi" x="130" y="174" width="140" height="65"/></svg><div><b><span class="en">Airport transfer</span><span class="nl" lang="nl">Transfer naar Schiphol</span></b><small>Taxi</small></div></div>
+
+        <div class="tile"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#e6d9bd"/><rect y="215" width="400" height="85" fill="#b98f5e"/><circle cx="140" cy="170" r="62" fill="#fff"/><circle cx="140" cy="170" r="48" fill="#9bbf7a"/><circle cx="125" cy="158" r="12" fill="#d9573f"/><circle cx="160" cy="182" r="14" fill="#f2b632"/><circle cx="275" cy="175" r="50" fill="#fff"/><circle cx="275" cy="175" r="37" fill="#c98a52"/><circle cx="265" cy="168" r="10" fill="#7fa387"/></svg><div><b><span class="en">Office lunch</span><span class="nl" lang="nl">Lunch op kantoor</span></b><small>Catering</small></div></div>
+
+        <div class="tile"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#efe3d0"/><rect y="190" width="400" height="14" fill="#fff"/><rect y="204" width="400" height="96" fill="#d6c3a0"/><path d="M60 190a42 42 0 0184 0zM250 190a42 42 0 0184 0z" fill="#c9ced1"/><rect x="180" y="150" width="40" height="40" rx="4" fill="#f4c7c3"/><rect x="190" y="118" width="20" height="32" rx="4" fill="#fbdcd8"/><rect x="198" y="102" width="4" height="16" fill="#fff"/><circle cx="200" cy="96" r="5" fill="#ffd35c"/></svg><div><b><span class="en">Birthday buffet</span><span class="nl" lang="nl">Verjaardagsbuffet</span></b><small>Catering</small></div></div>
+
+        <div class="tile"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#1d2a44"/><circle cx="320" cy="60" r="26" fill="#f3ecc8"/><g fill="#f3ecc8"><circle cx="60" cy="40" r="2"/><circle cx="140" cy="70" r="2"/><circle cx="220" cy="30" r="2"/><circle cx="270" cy="95" r="2"/></g><path d="M0 230V150h40v-30h40v60h50V140h45v90zM250 230V130h50v-20h40v60h60v60z" fill="#0f1830"/><g fill="#f2b632"><rect x="50" y="135" width="8" height="10"/><rect x="95" y="160" width="8" height="10"/><rect x="270" y="145" width="8" height="10"/><rect x="320" y="130" width="8" height="10"/></g><rect y="230" width="400" height="70" fill="#2a2f3a"/><use href="#taxi" x="130" y="176" width="150" height="70"/></svg><div><b><span class="en">Evening city ride</span><span class="nl" lang="nl">Avondrit door de stad</span></b><small>Taxi</small></div></div>
+
+        <div class="tile wide"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#243b2c"/><path d="M-10 30Q100 100 210 30Q310 100 410 30" stroke="#0e1a12" stroke-width="2" fill="none"/><g fill="#ffd35c"><circle cx="45" cy="58" r="6"/><circle cx="100" cy="67" r="6"/><circle cx="155" cy="58" r="6"/><circle cx="245" cy="58" r="6"/><circle cx="300" cy="67" r="6"/><circle cx="355" cy="58" r="6"/></g><rect y="235" width="400" height="65" fill="#1a2a20"/><ellipse cx="110" cy="228" rx="75" ry="16" fill="#f4efe2"/><ellipse cx="290" cy="228" rx="75" ry="16" fill="#f4efe2"/><g fill="#ffd35c"><circle cx="110" cy="210" r="6"/><circle cx="290" cy="210" r="6"/></g><g fill="#d9573f"><circle cx="80" cy="224" r="8"/><circle cx="320" cy="224" r="8"/></g></svg><div><b><span class="en">Private event spread</span><span class="nl" lang="nl">Buffet voor privéfeest</span></b><small>Catering</small></div></div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="contact">
+    <div class="wrap contact-grid">
+      <div>
+        <span class="eyebrow">Contact</span>
+        <h2><span class="en">Let’s plan your ride or event.</span><span class="nl" lang="nl">Laten we uw rit of evenement plannen.</span></h2>
+        <p class="lead"><span class="en">Tell me what you need and I’ll get back to you quickly with availability and a clear price.</span><span class="nl" lang="nl">Laat weten wat u nodig heeft en ik kom snel bij u terug met beschikbaarheid en een duidelijke prijs.</span></p>
+        <ul class="details">
+          <li><strong><span class="en">Area:</span><span class="nl" lang="nl">Regio:</span></strong> <span class="en">Amsterdam and surroundings</span><span class="nl" lang="nl">Amsterdam en omgeving</span></li>
+          <li><strong><span class="en">Email:</span><span class="nl" lang="nl">E-mail:</span></strong> hello@a1services.example</li>
+          <li><strong><span class="en">Phone:</span><span class="nl" lang="nl">Telefoon:</span></strong> +31 6 0000 0000</li>
+        </ul>
+      </div>
+      <form action="mailto:hello@a1services.example" method="post" enctype="text/plain">
+        <div class="row">
+          <label><span class="en">Name</span><span class="nl" lang="nl">Naam</span><input type="text" name="name" required></label>
+          <label><span class="en">Email</span><span class="nl" lang="nl">E-mail</span><input type="email" name="email" placeholder="you@example.com" required></label>
+        </div>
+        <label><span class="en">Service</span><span class="nl" lang="nl">Dienst</span>
+          <select name="service">
+            <option>Taxi ride / Taxirit</option>
+            <option>Catering</option>
+            <option>Both / Beide</option>
+          </select>
+        </label>
+        <label><span class="en">Message</span><span class="nl" lang="nl">Bericht</span><textarea name="message" placeholder="Date, pickup, guests… / Datum, ophaaladres, gasten…" required></textarea></label>
+        <button class="btn" type="submit"><span class="en">Send message</span><span class="nl" lang="nl">Verstuur bericht</span></button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© A1 Services · Amsterdam</span>
+    <span>Taxi &amp; Catering</span>
+  </div>
+</footer>
+
+</body>
+</html>
